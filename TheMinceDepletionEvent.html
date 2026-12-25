@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Holiday PSA: The Mince Pie Depletion Event | The Bureau of Unpaid Overhead</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #1E2124;
+      --surface: #262A2E;
+      --surface-alt: #181A1D;
+      --ink: #E8E4DA;
+      --ink-muted: #A9A49A;
+      --accent: #C7B99B;
+      --border: #3A3F45;
+      --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 5rem;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 2.75rem);
+      line-height: 1.15;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+
+    .subtitle {
+      color: var(--ink-muted);
+      font-size: 1.05rem;
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+      color: var(--ink);
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+      color: var(--accent);
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: var(--ink);
+    }
+
+    blockquote {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      padding: 1.5rem 1.75rem;
+      border-radius: 0 6px 6px 0;
+      margin: 1.25rem 0;
+    }
+
+    blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.15rem;
+      margin-top: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.4rem;
+    }
+
+    .card-safe {
+      border-color: var(--accent);
+      background: #23272B;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .tag-accent {
+      color: var(--accent);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: var(--surface);
+    }
+
+    th, td {
+      padding: 0.9rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--surface-alt);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .disclaimer {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+      padding: 1.4rem 1.6rem;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .disclaimer strong {
+      color: var(--ink);
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="eyebrow">The Dialethia News · Public Service Announcement (Dec 24, 2026)</div>
+      <h1>“Mince pies finished? Wow.”</h1>
+      <p class="subtitle">A brief holiday advisory on cryptic kitchen remarks, unnecessary mind-reading, and keeping the room quiet.</p>
+    </header>
+
+    <!-- The Scenario -->
+    <section id="scenario">
+      <h2>The Situation</h2>
+      <blockquote>
+        <p>The mince pies are gone. Someone walks back in to return one, glances at the empty tin, and says:</p>
+        <p><strong>“Mince pies finished? Wow.”</strong></p>
+        <p style="margin-bottom: 0;">The person who bought them hears it. Now their nervous system is quietly trying to figure out if that was praise, surprise, disappointment, or a soft-launched accusation.</p>
+      </blockquote>
+    </section>
+
+    <!-- What NOT to Say -->
+    <section id="high-risk">
+      <h2>What <em>Not</em> to Deploy in a Live Kitchen</h2>
+      <p class="subtitle" style="margin-bottom: 1rem;">Satire belongs on a web page. Clever comebacks three feet from a teapot usually escalate the room.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tempting Response</th>
+              <th>Why It Backfires</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><em>“I can’t decode ‘wow’ as a procurement spec.”</em></td>
+              <td>Sounds defensive and turns a two-second remark into a debate about tone.</td>
+            </tr>
+            <tr>
+              <td><em>“Well, maybe if you’d asked me to save one…”</em></td>
+              <td>Accepts the unspoken trial and immediately throws blame back across the counter.</td>
+            </tr>
+            <tr>
+              <td><em>“Are you filing a complaint with the pantry committee?”</em></td>
+              <td>Dry wit reads as hostility when someone is tired or already mildly annoyed.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Low-Risk Options -->
+    <section id="low-risk">
+      <h2>Authorized Low-Risk Responses</h2>
+      <p class="subtitle" style="margin-bottom: 1rem;">Plain, flat, and boring. Gives the other person nothing to push against—and costs you almost zero bandwidth.</p>
+      <div class="options-grid">
+        <div class="card card-safe">
+          <span class="tag tag-accent">Option A · Bare Fact</span>
+          <h3>“Yeah, they’re all gone.”</h3>
+          <p style="font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 0;">Confirm the inventory. Pause. Do not explain, defend, or apologize unless an actual question follows.</p>
+        </div>
+
+        <div class="card card-safe">
+          <span class="tag tag-accent">Option B · Minimal Warmth</span>
+          <h3>“Yeah, they went quick.”</h3>
+          <p style="font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 0;">Leaves room for it to be a compliment without taking any bait or fishing for reassurance.</p>
+        </div>
+
+        <div class="card card-safe">
+          <span class="tag tag-accent">Option C · Zero Output</span>
+          <h3>A quiet nod.</h3>
+          <p style="font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 0;">If the air already feels charged, return to what you were doing. Not every exclamation requires a reply.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PSA Ruling -->
+    <section id="ruling">
+      <div class="disclaimer">
+        <h3 style="margin-bottom: 0.65rem;">Public Service Advisory</h3>
+        <p style="margin-bottom: 0;">A cryptic <em>“Wow”</em> does not come with a subtitle, a request, or a clear verdict. You are under no obligation to guess the worst possible meaning—or to perform a stand-up routine to neutralize it. Stick to the shortest, plainest sentence available, leave the tin on the counter, and protect your peace.</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>Bureau of Unpaid Overhead</span>
+      <span>Holiday PSA · Dec 2026</span>
+    </footer>
+  </main>
+</body>
+</html>
