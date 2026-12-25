@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post-Event Inspect &amp; Adapt: Mince Pie Provisioning | The Bureau of Unpaid Overhead</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #1E2124;
+      --surface: #262A2E;
+      --surface-alt: #181A1D;
+      --ink: #E8E4DA;
+      --ink-muted: #A9A49A;
+      --accent: #C7B99B;
+      --border: #3A3F45;
+      --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 5rem;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 2.75rem);
+      line-height: 1.15;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+
+    .subtitle {
+      color: var(--ink-muted);
+      font-size: 1.05rem;
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+      color: var(--ink);
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+      color: var(--accent);
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: var(--ink);
+    }
+
+    blockquote {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      padding: 1.5rem 1.75rem;
+      border-radius: 0 6px 6px 0;
+      margin: 1.25rem 0;
+    }
+
+    blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.15rem;
+      margin-top: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.4rem;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .rsvp-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.75rem;
+      margin-top: 1rem;
+    }
+
+    .rsvp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .qr-placeholder {
+      width: 64px;
+      height: 64px;
+      border: 1px dashed var(--accent);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--accent);
+      text-align: center;
+      line-height: 1.2;
+      background: var(--surface);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: var(--surface);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--surface-alt);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .qty-checks {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .disclaimer {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+      padding: 1.4rem 1.6rem;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .disclaimer strong {
+      color: var(--ink);
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="eyebrow">The Dialethia News · Post-Event Inspect &amp; Adapt Log (Dec 24, 2026)</div>
+      <h1>Note to Self: Next Year’s Mince Pie Protocol</h1>
+      <p class="subtitle">Remediation checklist for the adaptive host—filed quietly after the empty tin incident.</p>
+    </header>
+
+    <!-- The Note to Self -->
+    <section id="memo">
+      <h2>Internal Host Memo</h2>
+      <blockquote>
+        <p><strong>Observation:</strong> Informal, free-for-all pastry distribution creates ambiguous depletion events and cryptic one-word exclamations (e.g., <em>“Wow.”</em>).</p>
+        <p style="margin-bottom: 0;"><strong>Action Item:</strong> Effective next holiday cycle, move mince pie provisioning out of ad-hoc guesswork and into deterministic, individually allocated inventory. Zero drama, zero wasted pastry, zero carbon-footprint drift.</p>
+      </blockquote>
+    </section>
+
+    <!-- Three Architectural Upgrades -->
+    <section id="upgrades">
+      <h2>Approved Remediation Controls</h2>
+      <div class="options-grid">
+        <div class="card">
+          <span class="tag">Control 01 · Access</span>
+          <h3>QR-Coded Invitations</h3>
+          <p style="font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 0;">Every invite ships with a unique QR token linked directly to the guest’s confirmed pastry reservation. No token, no tin access.</p>
+        </div>
+
+        <div class="card">
+          <span class="tag">Control 02 · Custody</span>
+          <h3>Tamper-Evident Seals</h3>
+          <p style="font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 0;">Each guest’s mince pie allotment is individually boxed, sealed, and keyed exclusively to the recipient. Only the allotted guest may break the seal.</p>
+        </div>
+
+        <div class="card">
+          <span class="tag">Control 03 · Sustainability</span>
+          <h3>Inventory &amp; Carbon Audit</h3>
+          <p style="font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 0;">Pre-prepared RSVP quantities prevent over-baking, eliminate surplus disposal, and keep household emissions within seasonal compliance.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sample RSVP Form -->
+    <section id="rsvp">
+      <h2>Future Event RSVP Manifest (Draft)</h2>
+      <p class="subtitle" style="margin-bottom: 1rem;">Please confirm exact material requirements 72 hours prior to kickoff. Unchecked items default to <code>204 No Content</code>.</p>
+
+      <div class="rsvp-box">
+        <div class="rsvp-header">
+          <div>
+            <div class="tag" style="margin-bottom: 0.25rem;">Pre-Prepared Menu · Material Allocation</div>
+            <strong style="font-size: 1.05rem;">Guest Provisioning Declaration</strong>
+          </div>
+          <div class="qr-placeholder">
+            [ QR ]<br />TOKEN
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Menu Item</th>
+                <th>Allocation Note</th>
+                <th>Quantity Requested</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Mince Pie (Standard)</strong></td>
+                <td>Individually sealed; guest-only unlock</td>
+                <td class="qty-checks">☐ 0 &nbsp; ☐ 1 &nbsp; ☐ 2</td>
+              </tr>
+              <tr>
+                <td><strong>Mince Pie (Brandy Butter Side)</strong></td>
+                <td>Separate tamper-evident cup</td>
+                <td class="qty-checks">☐ 0 &nbsp; ☐ 1 &nbsp; ☐ 2</td>
+              </tr>
+              <tr>
+                <td><strong>Biscuit Fallback Unit</strong></td>
+                <td>Blue tin contingency reserve</td>
+                <td class="qty-checks">☐ 0 &nbsp; ☐ 1 &nbsp; ☐ 2</td>
+              </tr>
+              <tr>
+                <td><strong>Tea (Black Kettle Dispatch)</strong></td>
+                <td>Milk / no milk logged at door</td>
+                <td class="qty-checks">☐ 0 &nbsp; ☐ 1 &nbsp; ☐ 2</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing -->
+    <section id="ruling">
+      <div class="disclaimer">
+        <h3 style="margin-bottom: 0.65rem;">Note on Deployment</h3>
+        <p style="margin-bottom: 0;">Keep this memo strictly in the host’s private retrospective folder. Do <strong>not</strong> laminate and tape it to the kitchen cupboard before December 1st. The goal of Inspect &amp; Adapt is fewer friction points next year—not turning Boxing Day into a customs checkpoint.</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>Bureau of Unpaid Overhead</span>
+      <span>Inspect &amp; Adapt Log · Dec 2026</span>
+    </footer>
+  </main>
+</body>
+</html>
