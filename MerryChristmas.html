@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The "Merry Christmas" Interpretation Matrix | The Bureau of Unpaid Overhead</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #1E2124;
+      --surface: #262A2E;
+      --surface-alt: #181A1D;
+      --ink: #E8E4DA;
+      --ink-muted: #A9A49A;
+      --accent: #C7B99B;
+      --border: #3A3F45;
+      --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 5rem;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 2.75rem);
+      line-height: 1.15;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+
+    .subtitle {
+      color: var(--ink-muted);
+      font-size: 1.05rem;
+    }
+
+    section {
+      margin-bottom: 3.5rem;
+      scroll-margin-top: 2rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--ink);
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--accent);
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: var(--ink);
+    }
+
+    blockquote {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      padding: 1.5rem 1.75rem;
+      border-radius: 0 6px 6px 0;
+      margin: 1.25rem 0;
+    }
+
+    blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    .quote-cite {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: 0.75rem;
+      display: block;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-featured {
+      border: 1px solid var(--accent);
+      background: #23272B;
+    }
+
+    .lane-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.4rem;
+    }
+
+    .lane-meta-accent {
+      color: var(--accent);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 1.25rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.75rem 1.25rem;
+      border-radius: 4px;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .micro-note {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-top: 0.85rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: var(--surface);
+    }
+
+    th, td {
+      padding: 0.9rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--surface-alt);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .disclaimer {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+      padding: 1.5rem;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .disclaimer strong {
+      color: var(--ink);
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="eyebrow">The Dialethia News · Seasonal Compliance &amp; Philology Desk (Dec 24, 2026)</div>
+      <h1>The “Merry Christmas” Interpretation Matrix</h1>
+      <p class="subtitle">Because emotions cannot be mandated by statute, and neither can December 25th.</p>
+    </header>
+
+    <!-- The Precedent -->
+    <section id="precedent">
+      <h2>The Philological Precedent</h2>
+      <p>Before accepting or issuing a holiday greeting, the Bureau recommends reviewing the foundational literature on ambiguous pleasantries—specifically, the Shire doorstep incident:</p>
+      <blockquote>
+        <p>“What do you mean? Do you wish me a good morning, or mean that it is a good morning whether I want it or not; or that you feel good this morning; or that it is a morning to be good on?”</p>
+        <span class="quote-cite">— Gandalf, in J.R.R. Tolkien’s <em>The Hobbit</em></span>
+      </blockquote>
+      <p style="font-size: 0.94rem; color: var(--ink-muted);">Note also Gandalf’s subsequent field observation: <em>“What a lot of things you do use Good morning for!”</em> The exact same structural ambiguity applies to “Merry Christmas” and “Happy Christmas.” To prevent accidental mood audits, please select your routing lane below.</p>
+    </section>
+
+    <!-- Choose Your Greeting Lane -->
+    <section id="choose-your-lane">
+      <h2>Choose Your Greeting Lane</h2>
+      <p class="subtitle" style="margin-bottom: 1.5rem;">Same calendar date at the end of every queue. Only the emotional assumptions change.</p>
+
+      <div class="options-grid">
+        <!-- Lane 01 -->
+        <div class="card">
+          <div>
+            <div class="lane-meta">Lane 01 · Standard Queue</div>
+            <h3>The Scenic Wish</h3>
+            <p style="font-size: 0.9rem; color: var(--ink-muted);"><em>“Do you wish me a merry Christmas?”</em><br />Cultural shorthand used as a low-friction handshake protocol. Zero requirement to submit a live mood audit.</p>
+          </div>
+          <div class="btn-row">
+            <a href="#matrix" class="btn btn-secondary" style="width: 100%; text-align: center;">View Response Protocol</a>
+          </div>
+        </div>
+
+        <!-- Lane 02 -->
+        <div class="card">
+          <div>
+            <div class="lane-meta lane-meta-accent">Lane 02 · Express Entry</div>
+            <h3>The Conduct Pass</h3>
+            <p style="font-size: 0.9rem; color: var(--ink-muted);"><em>“Is it a Christmas to be good on?”</em><br />Deontological framing. Focuses on keeping the peace at the table and minding your own conduct, regardless of internal weather.</p>
+          </div>
+          <div class="btn-row">
+            <a href="#matrix" class="btn btn-secondary" style="width: 100%; text-align: center;">View Response Protocol</a>
+          </div>
+        </div>
+
+        <!-- Lane 03 -->
+        <div class="card card-featured">
+          <div>
+            <div class="lane-meta lane-meta-accent">Lane 03 · Primo FastPass</div>
+            <h3>The “Literal Fact” Pass</h3>
+            <p style="font-size: 0.9rem;"><em>“Whether I want it or not.”</em><br />Strips away the imperative mood (<em>be merry!</em>) and logs the plain observation that it is December 25th, regardless of somatic capacity or error budget.</p>
+          </div>
+          <div class="btn-row">
+            <a href="#matrix" class="btn btn-primary" style="width: 100%; text-align: center;">Skip Mandatory Cheer →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="micro-note" style="text-align: center;">
+        All lanes remain valid if you are currently running on low battery, quiet rest, or a modest cup of tea.
+      </div>
+    </section>
+
+    <!-- The Full Interpretation Matrix -->
+    <section id="matrix">
+      <h2>Speech-Act Routing Table</h2>
+      <p class="subtitle" style="margin-bottom: 1rem;">How English collapses four distinct speech acts into two words—and how to answer without starting a tribunal.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Lane</th>
+              <th>Speech Act</th>
+              <th>Tolkien Equivalent</th>
+              <th>Recommended Deadpan Response</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>01 · Wish</strong></td>
+              <td>Unfunded benevolent wish</td>
+              <td><em>“Do you wish me a good morning…”</em></td>
+              <td>“Thank you. Wishing you a low-friction one as well.”</td>
+            </tr>
+            <tr>
+              <td><strong>02 · Conduct</strong></td>
+              <td>Behavioral reminder</td>
+              <td><em>“…or that it is a morning to be good on?”</em></td>
+              <td>“Noted. I will try to keep my error budget intact until January 2nd.”</td>
+            </tr>
+            <tr>
+              <td><strong>03 · Fact</strong></td>
+              <td>Calendar observation</td>
+              <td><em>“…whether I want it or not…”</em></td>
+              <td>“Acknowledged. The date is logged. Passing the mince pies.”</td>
+            </tr>
+            <tr>
+              <td><strong>04 · Dismissal</strong></td>
+              <td>Subtle exit cue</td>
+              <td><em>“…you mean that you want to get rid of me…”</em></td>
+              <td>“Understood. Leaving the doorstep clear. Enjoy your quiet.”</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Ruling -->
+    <section id="ruling">
+      <div class="disclaimer">
+        <h3 style="margin-bottom: 0.65rem;">The Bureau’s Seasonal Ruling</h3>
+        <p style="margin-bottom: 0;">Emotions, moods, and holiday cheer cannot be dictated by statute or hallway greeting. Treat <em>“Merry Christmas”</em> as an <strong>unfunded wish</strong>, accept it in whichever lane matches your actual capacity today, and feel free to take a quiet nap without filing an incident report. No permission is required to simply observe December 25th as a day on the calendar.</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>Bureau of Unpaid Overhead</span>
+      <span>Seasonal Philology Edition · Dec 2026</span>
+    </footer>
+  </main>
+</body>
+</html>
