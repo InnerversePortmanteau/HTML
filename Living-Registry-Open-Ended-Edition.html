@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Field Registry of Cryptic Utterances | The Bureau of Unpaid Overhead</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #1E2124;
+      --surface: #262A2E;
+      --surface-alt: #181A1D;
+      --ink: #E8E4DA;
+      --ink-muted: #A9A49A;
+      --accent: #C7B99B;
+      --border: #3A3F45;
+      --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 5rem;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 2.75rem);
+      line-height: 1.15;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+
+    .subtitle {
+      color: var(--ink-muted);
+      font-size: 1.05rem;
+    }
+
+    section {
+      margin-bottom: 3.5rem;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+      color: var(--ink);
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+      color: var(--accent);
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: var(--ink);
+    }
+
+    blockquote {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      padding: 1.5rem 1.75rem;
+      border-radius: 0 6px 6px 0;
+      margin: 1.25rem 0;
+    }
+
+    blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    .touchstone {
+      background: var(--surface-alt);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      padding: 2rem;
+      margin: 2rem 0 3.5rem;
+    }
+
+    .touchstone-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .triad-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.15rem;
+      margin-top: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.35rem;
+    }
+
+    .card ul {
+      padding-left: 1.1rem;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .card ul li {
+      margin-bottom: 0.55rem;
+    }
+
+    .card ul li:last-child {
+      margin-bottom: 0;
+    }
+
+    .cat-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .cat-nav a {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.85rem;
+      border-radius: 4px;
+      background: var(--surface-alt);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .cat-nav a:hover {
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: var(--surface);
+    }
+
+    th, td {
+      padding: 0.9rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--surface-alt);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .disclaimer {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+      padding: 1.4rem 1.6rem;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .disclaimer strong {
+      color: var(--ink);
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="eyebrow">The Dialethia News · Living Registry (Status: Deliberately Incomplete)</div>
+      <h1>Field Registry of Cryptic Utterances</h1>
+      <p class="subtitle">An ever-growing catalog of reactions without requirements—and the Serenity Prayer touchstone that keeps the room quiet.</p>
+    </header>
+
+    <!-- Premise -->
+    <section id="premise">
+      <blockquote>
+        <p>Every entry below is an <strong>unlogged requirement wrapped in a sigh or a one-word exclamation</strong>. Because human creativity in avoiding a direct ask is functionally infinite, this registry will never be finished.</p>
+        <p style="margin-bottom: 0;">That is precisely why you do not need to memorize it. You only need the touchstone directly below.</p>
+      </blockquote>
+    </section>
+
+    <!-- The Cultural Touchstone -->
+    <section id="touchstone" class="touchstone">
+      <span class="touchstone-label">The Cultural Touchstone · Post-Event Serenity Validation</span>
+      <h2>When the List Never Ends, Use the Prayer</h2>
+      <p style="font-size: 0.94rem; color: var(--ink-muted);">When a host takes the bait and apologizes for a cryptic <em>“Wow,”</em> they usually absorb two unearned debts at once: the guest’s unvoiced preference, and the impossible expectation of clairvoyance. Split the room into three columns instead:</p>
+
+      <div class="triad-grid">
+        <div class="card">
+          <h3>Serenity to Accept</h3>
+          <ul>
+            <li>Another person’s decision to drop a cryptic exclamation instead of a clear request.</li>
+            <li>The fact that tins are finite, and no apron includes a mind-reading license.</li>
+            <li>The mild discomfort of letting a loaded silence sit without rushing in to smooth it over.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Courage to Change</h3>
+          <ul>
+            <li>Giving the plainest, most boring literal reply available (<em>“Yeah, they’re all gone”</em>).</li>
+            <li>Refusing to apologize for a trial that was never formally filed.</li>
+            <li>Quietly patching the <em>system</em> for next time instead of putting people on the stand today.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Wisdom to Know</h3>
+          <ul>
+            <li>Taking the bait trains the room to keep using cryptic hints instead of plain asks.</li>
+            <li>The list of possible <em>“wows”</em> is endless—your attention budget is not.</li>
+            <li>Leave the empty tin on the counter and let the other person own their unvoiced preference.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Jump Links -->
+    <nav class="cat-nav" aria-label="Utterance Categories">
+      <a href="#food">01 · Food &amp; Provisioning</a>
+      <a href="#gifts">02 · Gifts &amp; Exchanging</a>
+      <a href="#chores">03 · Chores &amp; Space</a>
+      <a href="#timing">04 · Timing &amp; Bandwidth</a>
+    </nav>
+
+    <!-- 1. Food, Hosting & Provisioning -->
+    <section id="food">
+      <h2>01 · Food, Hosting &amp; Provisioning</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>The Cryptic Utterance</th>
+              <th>Generous Literal Reading</th>
+              <th>Next-Cycle Inspect &amp; Adapt Control</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><em>“Mince pies finished? Wow.”</em></td>
+              <td>The tin reached zero faster than expected.</td>
+              <td>Sealed, QR-allocated guest allotments with a 72-hour RSVP manifest.</td>
+            </tr>
+            <tr>
+              <td><em>“Oh, you’re already out of the decaf?”</em></td>
+              <td>Noting a beverage stockout for future reference.</td>
+              <td>Add a drink-type checkbox (<code>Caffeinated / Decaf / Herbal / 204 No Content</code>) to the invite.</td>
+            </tr>
+            <tr>
+              <td><em>“Interesting—you didn’t do the gravy from scratch this year.”</em></td>
+              <td>Observing a change in the production pipeline.</td>
+              <td>Publish a clear menu spec ahead of time marked <code>Store-Bought / Scratch / Vendor-Supplied</code>.</td>
+            </tr>
+            <tr>
+              <td><em>“Wow, everyone ate all the rolls.”</em></td>
+              <td>High consumption rate confirmed.</td>
+              <td>Log per-head carbohydrate consumption ratio for next year’s procurement sheet.</td>
+            </tr>
+            <tr>
+              <td><em>“I didn’t realize we were doing dinner this early.”</em></td>
+              <td>A scheduling expectation mismatch.</td>
+              <td>Pin a hard start time on the invite with a <code>Doors Open</code> vs. <code>Food Served</code> SLA.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. Gifts & Exchanging -->
+    <section id="gifts">
+      <h2>02 · Gifts &amp; Exchanging</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>The Cryptic Utterance</th>
+              <th>Generous Literal Reading</th>
+              <th>Next-Cycle Inspect &amp; Adapt Control</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><em>“Oh… you really went all out.”</em></td>
+              <td>Noticing an unexpected spend tier.</td>
+              <td>Enforce explicit <code>budget_floor</code> and <code>budget_ceiling</code> bands on the gift intake form.</td>
+            </tr>
+            <tr>
+              <td><em>“Wow, I wasn’t expecting this.”</em></td>
+              <td>Genuine surprise at an off-manifest item.</td>
+              <td>Default exchanges to <code>EXPLICIT_ONLY</code> unless the recipient opts into <code>BOUNDED_SURPRISE</code>.</td>
+            </tr>
+            <tr>
+              <td><em>“You’re always so thoughtful… somehow.”</em></td>
+              <td>A mild, unclassified compliment.</td>
+              <td>Standardize a printable gift tag with a <code>Return &amp; Regift Amnesty</code> badge to remove guilt.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. Chores, Space & Maintenance -->
+    <section id="chores">
+      <h2>03 · Chores, Space &amp; Maintenance</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>The Cryptic Utterance</th>
+              <th>Generous Literal Reading</th>
+              <th>Next-Cycle Inspect &amp; Adapt Control</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><em>“Still haven’t gotten around to the lightbulb, huh?”</em></td>
+              <td>A visual status check on an open ticket.</td>
+              <td>Move household repairs into a shared, low-noise queue with explicit owners and no live hallway audits.</td>
+            </tr>
+            <tr>
+              <td><em>“Wow, the recycling is really piling up.”</em></td>
+              <td>Telemetry indicating a full bin.</td>
+              <td>Agree on a clear capacity threshold (e.g., <em>“80% full = auto-dispatch”</em>) rather than waiting for an exclamation.</td>
+            </tr>
+            <tr>
+              <td><em>“You sure leave your shoes right there, don’t you?”</em></td>
+              <td>Spatial pattern observation.</td>
+              <td>Assign a designated drop-zone tray by the door; reclassify the hallway as a transit lane.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Timing, Energy & Social Bandwidth -->
+    <section id="timing">
+      <h2>04 · Timing, Energy &amp; Social Bandwidth</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>The Cryptic Utterance</th>
+              <th>Generous Literal Reading</th>
+              <th>Next-Cycle Inspect &amp; Adapt Control</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><em>“Oh, you’re heading to bed already?”</em></td>
+              <td>Checking whether the evening session is closing.</td>
+              <td>State expected checkout times up front (<em>“Running on low battery tonight, signing off at 9:30”</em>).</td>
+            </tr>
+            <tr>
+              <td><em>“Must be nice to have time for that.”</em></td>
+              <td>A tired person noticing someone else’s quiet hour.</td>
+              <td>Schedule protected solo recovery blocks openly so downtime doesn’t look like a stolen privilege.</td>
+            </tr>
+            <tr>
+              <td><em>“Fine. Whatever works for you.”</em></td>
+              <td>A generic opt-out or fatigued agreement.</td>
+              <td>Pair with the No-Hint rule: treat <em>“Whatever works for you”</em> as literal authorization to pick the simplest option—no mind-reading required.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Living Document Notice -->
+    <section id="notice">
+      <div class="disclaimer">
+        <h3 style="margin-bottom: 0.65rem;">Standing Registry Notice</h3>
+        <p style="margin-bottom: 0;">This list is deliberately incomplete and permanently open for pull requests. New cryptic utterances will continue to be invented in kitchens, living rooms, and hallways for as long as humans share spaces. <strong>Do not attempt to pre-patch every edge case.</strong> When a new one drops live, return to the touchstone: give the plainest literal answer available, log the missing spec quietly afterward, and keep your own side of the street clean.</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>Bureau of Unpaid Overhead</span>
+      <span>Living Registry · Open-Ended Edition</span>
+    </footer>
+  </main>
+</body>
+</html>
