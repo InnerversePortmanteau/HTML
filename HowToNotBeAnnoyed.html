@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The 20-Minute Home Budget Template | The Bureau of Unpaid Overhead</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #1E2124;
+      --surface: #262A2E;
+      --surface-alt: #181A1D;
+      --ink: #E8E4DA;
+      --ink-muted: #A9A49A;
+      --accent: #C7B99B;
+      --border: #3A3F45;
+      --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 5rem;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 2.75rem);
+      line-height: 1.15;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+
+    .subtitle {
+      color: var(--ink-muted);
+      font-size: 1.05rem;
+    }
+
+    section {
+      margin-bottom: 3.5rem;
+      scroll-margin-top: 2rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--ink);
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--accent);
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: var(--ink);
+    }
+
+    blockquote {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      padding: 1.5rem 1.75rem;
+      border-radius: 0 6px 6px 0;
+      margin: 1.25rem 0;
+    }
+
+    blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    .poem-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2rem 2.25rem;
+      font-style: italic;
+      color: var(--ink);
+    }
+
+    .poem-box .stanza {
+      margin-bottom: 1.25rem;
+    }
+
+    .poem-box .stanza:last-child {
+      margin-bottom: 0;
+    }
+
+    .poem-caption {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 1.75rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.8rem 1.4rem;
+      border-radius: 4px;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .micro-note {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-top: 0.65rem;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-featured {
+      border: 1px solid var(--accent);
+      background: #23272B;
+    }
+
+    .lane-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.4rem;
+    }
+
+    .lane-meta-accent {
+      color: var(--accent);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: var(--surface);
+    }
+
+    th, td {
+      padding: 0.9rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--surface-alt);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    ul.audit-list, ol.audit-list {
+      margin-top: 0.75rem;
+      list-style-position: inside;
+    }
+
+    ul.audit-list {
+      list-style: none;
+    }
+
+    ul.audit-list li, ol.audit-list li {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.95rem 1.2rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.94rem;
+    }
+
+    ul.audit-list li strong {
+      color: var(--accent);
+    }
+
+    .shirt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .shirt-side {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.5rem;
+    }
+
+    .shirt-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .shirt-front {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.04em;
+    }
+
+    pre {
+      background: #141618;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.25rem;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .faq-item {
+      border-top: 1px solid var(--border);
+      padding: 1.25rem 0;
+    }
+
+    .faq-item:last-child {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-q {
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+
+    .disclaimer {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.5rem;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .disclaimer strong {
+      color: var(--ink);
+    }
+
+    .closing-box {
+      border-top: 2px solid var(--border);
+      padding-top: 2.25rem;
+      margin-top: 3rem;
+    }
+
+    .enough-box {
+      border: 1px solid var(--accent);
+      background: var(--surface-alt);
+      border-radius: 6px;
+      padding: 2rem;
+      margin-top: 3.5rem;
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="eyebrow">The Dialethia News · Vol. I, Issue 11 Companion Utility</div>
+      <h1>The 20-Minute Home Budget Template</h1>
+      <p class="subtitle">By The Bureau of Unpaid Overhead · A Pattern Foundry Utility</p>
+    </header>
+
+    <!-- Choose Your Pass: Entry Gate -->
+    <section id="choose-your-pass">
+      <h2>Choose Your Pass</h2>
+      <p class="subtitle" style="margin-bottom: 1.5rem;">Same concrete slab at the end of every lane. Only the scenery and waiting time change.</p>
+
+      <div class="options-grid">
+        <!-- Standard Lane -->
+        <div class="card">
+          <div>
+            <div class="lane-meta">Lane 01 · Standard Queue</div>
+            <h3>The Scenic Loop</h3>
+            <p style="font-size: 0.9rem; color: var(--ink-muted);">Includes the soft-landing poem, the CMMI layer cake, the non-financial budgets, the mock OMB filing, and the Harper Lee literary disclaimer.</p>
+            <p style="font-size: 0.85rem;"><em>Best for:</em> First-time visitors who appreciate a little buttercream before inspecting the basement.</p>
+          </div>
+          <div class="btn-row" style="margin-top: 1.25rem;">
+            <a href="#manifesto" class="btn btn-secondary" style="width: 100%; text-align: center;">Enter Standard Queue</a>
+          </div>
+        </div>
+
+        <!-- Lightning / Mid-Tier Lane -->
+        <div class="card">
+          <div>
+            <div class="lane-meta lane-meta-accent">Lane 02 · Express Entry</div>
+            <h3>The Structural Pass</h3>
+            <p style="font-size: 0.9rem; color: var(--ink-muted);">Skips the poetry and the federal paperwork. Drops you straight into the Field Manual, the quarterly audit, and the check-in cadence.</p>
+            <p style="font-size: 0.85rem;"><em>Best for:</em> People who already believe in load-bearing walls and just want the maintenance schedule.</p>
+          </div>
+          <div class="btn-row" style="margin-top: 1.25rem;">
+            <a href="#field-manual" class="btn btn-secondary" style="width: 100%; text-align: center;">Jump to Field Manual</a>
+          </div>
+        </div>
+
+        <!-- FastPass / Primo Package -->
+        <div class="card card-featured">
+          <div>
+            <div class="lane-meta lane-meta-accent">Lane 03 · Primo FastPass</div>
+            <h3>The “Cut the Crap” Pass</h3>
+            <p style="font-size: 0.9rem;">Zero metaphors. Zero astrology. Zero spreadsheets. Jumps directly to the <strong>“Enough!” Ethical Framework Reset</strong> and the three questions that decide whether two people actually want to stay in the room.</p>
+            <p style="font-size: 0.85rem;"><em>Best for:</em> Adults with limited attention budgets who are done debating the curtains while the floor is moving.</p>
+          </div>
+          <div class="btn-row" style="margin-top: 1.25rem;">
+            <a href="#enough-reset" class="btn btn-primary" style="width: 100%; text-align: center;">Bypass Everything →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="micro-note" style="text-align: center; margin-top: 1rem;">
+        All passes include complimentary access to the non-combatant disclaimer. No refunds for mild discomfort.
+      </div>
+    </section>
+
+    <!-- Basement Manifesto -->
+    <section id="manifesto">
+      <h2>Yes, It’s Basic. That’s the Point.</h2>
+      <blockquote>
+        <p>We know how this looks. We know you’re probably judging a shared spreadsheet as cold, unromantic, or “transactional.”</p>
+        <p><strong>We’re just telling you this is the basement upon which most long-standing structures flourish.</strong></p>
+        <p>You don’t write songs about poured concrete, and nobody frames a photo of load-bearing walls. As human beings—especially in an age engineered to keep us distracted—it is remarkably easy to forget that the boring, visible agreements underneath are what allow everything warmer, freer, and more spontaneous upstairs to actually stay standing.</p>
+        <p>Open the tab. Inspect the slab. Then go back to living your life.</p>
+      </blockquote>
+    </section>
+
+    <!-- Soft-Landing Poem -->
+    <section id="poem">
+      <h2>Concrete and Cuppa</h2>
+      <div class="poem-caption">A soft landing before you open the tab</div>
+      <div class="poem-box">
+        <div class="stanza">
+          We didn’t mean to sound so blunt,<br />
+          To lay the bare slab right in front,<br />
+          As if the math could take the place<br />
+          Of tenderness, or time, or grace.
+        </div>
+        <div class="stanza">
+          We know a ledger isn’t sweet,<br />
+          It doesn’t make a room complete,<br />
+          Nobody frames a floorboard beam<br />
+          Or writes a sonnet to a seam.
+        </div>
+        <div class="stanza">
+          Yet every house that learns to stay<br />
+          Was held by something plain and gray—<br />
+          A quiet beam, a level stone,<br />
+          A small agreement clearly shown.
+        </div>
+        <div class="stanza">
+          So if the numbers feel too cold,<br />
+          Let’s soften what we’re trying to hold:<br />
+          It’s not a test, it’s not a snare,<br />
+          It’s just a way of showing care.
+        </div>
+        <div class="stanza">
+          Twenty minutes, tea still warm,<br />
+          A little shelter from the storm—<br />
+          So all the wild and lovely things<br />
+          Can rest upon the floor it brings.
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <a href="#download" class="btn btn-primary">Download the 20-Minute Template</a>
+      </div>
+      <div class="micro-note">Free · Zero pop-ups · No “money mindset” seminar included</div>
+    </section>
+
+    <!-- Choose Your Own Hard -->
+    <section id="why">
+      <h2>Why Bother? (Choose Your Own Hard)</h2>
+      <div class="options-grid">
+        <div class="card">
+          <h3>Option A</h3>
+          <p>Spend 20 minutes once a week looking at three quiet columns on a Sunday morning. Mildly boring. Completely survivable.</p>
+        </div>
+        <div class="card">
+          <h3>Option B</h3>
+          <p>Avoid it until unspoken money stress leaks into the living room, turns every Tuesday conversation into a hostage negotiation, and sends you down a 30-year detour into shadow parts work, complex PTSD, and wondering which bridge has the best Wi-Fi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scope Clarification: All the Other Budgets -->
+    <section id="all-budgets">
+      <h2>A Brief Note on the Word “Budget”</h2>
+      <p class="subtitle" style="margin-bottom: 1.25rem;">Because we used a single word and people immediately assume we only mean dollars.</p>
+      <div class="options-grid">
+        <div class="card">
+          <h3>Error Budgets</h3>
+          <p>How much minor friction, missed cues, and forgotten errands a household can absorb before the whole system flips into an incident review.</p>
+        </div>
+        <div class="card">
+          <h3>Emotional Capacity</h3>
+          <p>What is actually left in the tank after work, family history, and carrying invisible overhead—not what you wish you had in reserve.</p>
+        </div>
+        <div class="card">
+          <h3>Somatic Capacity</h3>
+          <p>Nervous-system bandwidth. Sleep, posture, hunger, and whether your body can even sit at a table without treating a spreadsheet like a bear.</p>
+        </div>
+        <div class="card">
+          <h3>Attention Budgets</h3>
+          <p>Finite focus competing against feeds, alerts, and distraction-as-a-service. You cannot spend attention you already loaned to your phone.</p>
+        </div>
+        <div class="card">
+          <h3>Vocabulary Expansion</h3>
+          <p>How much energy anyone currently has to learn a better word for what hurts instead of falling back on the same three blunt labels.</p>
+        </div>
+        <div class="card">
+          <h3>Communication Protocols</h3>
+          <p>The bandwidth required to switch strategies on purpose—direct vs. gentle, asynchronous vs. live—instead of defaulting to ambush mode.</p>
+        </div>
+      </div>
+      <blockquote style="margin-top: 1.5rem;">
+        <p><strong>Etc., etc., etc.</strong> This list is deliberately incomplete. My current budget does not include a funded mandate to enumerate any additional categories of budget at the present moment.</p>
+      </blockquote>
+    </section>
+
+    <!-- Field Manual: Audits, Strategic Roadmap & Check-In Cadence -->
+    <section id="field-manual">
+      <h2>The Field Manual: Audits, Strategic Roadmap &amp; Check-In Cadence</h2>
+      <p class="subtitle" style="margin-bottom: 1.5rem;">A practical alternative to “What to Expect” books written for a predictable universe.</p>
+
+      <h3>1. The Quarterly Structural Audit (Not a Trial)</h3>
+      <p style="font-size: 0.94rem; color: var(--ink-muted);">Score each line item <strong>Green</strong> (holding load), <strong>Amber</strong> (minor creaking), or <strong>Red</strong> (duct tape is currently structural).</p>
+      <ul class="audit-list">
+        <li><strong>Financial / Resource Slab:</strong> Are recurring numbers visible to both parties, or is someone silently absorbing surprise invoices?</li>
+        <li><strong>Error Budget:</strong> How many minor fumbles, forgotten errands, or missed cues did we absorb without triggering a three-hour tribunal?</li>
+        <li><strong>Somatic &amp; Attention Reserves:</strong> Are both people getting enough sleep and quiet to show up as adults rather than cornered raccoons?</li>
+        <li><strong>Unspoken Overhead:</strong> What invisible task is one person currently carrying that the other person thinks happens by elves?</li>
+        <li><strong>Protocol Drift:</strong> Are we still using our agreed-upon words and cool-down rules, or have we slid back into kitchen-table ambushes?</li>
+      </ul>
+
+      <h3 style="margin-top: 2.25rem;">2. The Strategic Roadmap (CMMI Layer Cake)</h3>
+      <p style="font-size: 0.94rem; color: var(--ink-muted);">Stop trying to fix a sagging Level 2 slab with Level 5 buttercream. Build upward in order.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Horizon</th>
+              <th>Target Layer</th>
+              <th>Primary Deliverable</th>
+              <th>Definition of Done</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Days 1–30</strong></td>
+              <td>Level 2: Managed (The Slab)</td>
+              <td>The 20-Minute Home Budget Tab &amp; explicit chore ownership.</td>
+              <td>Both people know where the file lives and have looked at it once without raising their voice.</td>
+            </tr>
+            <tr>
+              <td><strong>Days 31–90</strong></td>
+              <td>Level 3: Defined (The Dowels)</td>
+              <td>Shared vocabulary &amp; one agreed-upon repair protocol (e.g., how to pause a heated loop).</td>
+              <td>A disagreement gets paused and resumed cleanly without either party declaring a constitutional crisis.</td>
+            </tr>
+            <tr>
+              <td><strong>Months 4–6</strong></td>
+              <td>Level 4: Quantitatively Managed</td>
+              <td>Capacity check-ins (energy, attention, error budgets) before major commitments.</td>
+              <td>Saying <em>“I’m at 30% capacity this week”</em> is treated as telemetry, not a personal betrayal.</td>
+            </tr>
+            <tr>
+              <td><strong>Months 7–12</strong></td>
+              <td>Level 5: Optimizing (The Frosting)</td>
+              <td>Play, curiosity, and low-stakes experiments built on a boringly reliable base.</td>
+              <td>You can actually enjoy the spontaneous stuff because the roof isn’t leaking on your heads.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top: 2.25rem;">3. The Check-In Cadence (Replacing Ambushes with Telemetry)</h3>
+      <div class="options-grid">
+        <div class="card">
+          <h3>Weekly · 20 Minutes</h3>
+          <p style="font-size: 0.9rem;">Look at the three columns of the budget tab. Flag any week where attention or somatic capacity is already spoken for. Confirm one handoff and close the laptop.</p>
+        </div>
+        <div class="card">
+          <h3>Monthly · 30 Minutes</h3>
+          <p style="font-size: 0.9rem;">Review what worked without heroics. Fix any friction that popped up <em>twice</em> (process, not person). Check for any small debt quietly accruing interest.</p>
+        </div>
+        <div class="card">
+          <h3>Seasonal · 60 Minutes</h3>
+          <p style="font-size: 0.9rem;">Pick the matching <em>Needs Runtime</em> solar jurisdiction question. Ask: what are we maintaining out of habit that no longer fits, and what do we want to keep caring for?</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- T-Shirt Block -->
+    <section id="merch">
+      <h2>Wear the Thesis</h2>
+      <p class="subtitle" style="margin-bottom: 1rem;">Bone ink on washed charcoal (<code>#1E2124</code> · Space Mono &amp; Space Grotesk)</p>
+      <div class="shirt-grid">
+        <div class="shirt-side">
+          <div class="shirt-label">Front</div>
+          <div class="shirt-front">OPEN THE SPREADSHEET.</div>
+        </div>
+        <div class="shirt-side">
+          <div class="shirt-label">Back</div>
+          <p style="margin-bottom: 0;"><strong>20 minutes of mild discomfort now, or 30 years of shadow parts work later. Choose your own hard.</strong></p>
+        </div>
+      </div>
+      <pre><code>{
+  "status_code": "200",
+  "front_text": "OPEN THE SPREADSHEET.",
+  "back_text": "20 minutes of mild discomfort now, or 30 years of shadow parts work later. Choose your own hard.",
+  "tone": "deadpan pragmatic",
+  "care_tag": "Wash cold. Do not use to ambush anyone during a holiday dinner."
+}</code></pre>
+      <div class="btn-row">
+        <a href="#storefront" class="btn btn-secondary">View in Storefront</a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <h2>Frequently Asked Questions (And Preemptive Deflections)</h2>
+
+      <div class="faq-item">
+        <div class="faq-q">Q: Will this 20-minute spreadsheet actually save my relationship?</div>
+        <p style="margin-bottom: 0;">Probably not if the spreadsheet is the only thing trying. What it <em>does</em> offer is a neutral, brightly lit table where both parties can look at the same numbers without turning a forgotten $14.99 streaming trial into a three-hour referendum on your collective attachment styles. Think of it less as a miracle cure and more as routine drywall maintenance.</p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Q: What if my partner refuses to look at the tab?</div>
+        <p style="margin-bottom: 0;">Do not deploy the template as a trap, a surprise lecture, or a holiday-dinner prop. Start by filling out your own side quietly in 20 minutes while drinking something warm. Making the ledger boring, predictable, and visibly non-judgmental is usually far more effective than announcing a “State of the Union” meeting at 9:30 PM on a Tuesday.</p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Q: Is this scientifically proven to prevent 30 years of shadow parts work?</div>
+        <p style="margin-bottom: 0;">Absolutely not. There is no longitudinal study, no control group, and no peer-reviewed guarantee here. However, basic math suggests that spending 20 minutes a week confronting <em>Miscellaneous Expenses</em> is noticeably cheaper—and takes up far less calendar space—than spending three decades doing nervous-system archaeology in a parked sedan.</p>
+      </div>
+    </section>
+
+    <!-- Disclaimer -->
+    <section id="disclaimer">
+      <div class="disclaimer">
+        <h3 style="margin-bottom: 0.65rem;">Mandatory Methodological Disclaimer &amp; Non-Combatant Notice</h3>
+        <p style="margin-bottom: 0;">This template is not financial advice, not clinical therapy, and not based on any longitudinal, peer-reviewed, or remotely safe scientific study on marriage survival. Your mileage may vary wildly. <strong>No permission is granted</strong> to deploy this spreadsheet in a live debate, a holiday dinner, a family group chat, or an unannounced kitchen-table intervention. If staring at a line item labeled “Subscriptions We Forgot Existed” causes irritation, existential dread, or a sudden urge to reorganize the pantry, the editorial board extends a preemptive, deeply felt apology—though we are legally required to clarify that this apology is strictly symbolic and does not include back-pay, groceries, or couples counseling.</p>
+      </div>
+    </section>
+
+    <!-- Closing Block -->
+    <section id="acknowledgment" class="closing-box">
+      <h2>And Remember: This Is Nothing New.</h2>
+      <blockquote>
+        <p>There is an ancient parable about not shooting the messenger. We would like to gently remind you of it now, while the tab is still open and nobody has raised their voice.</p>
+        <p>We’re not inventing a crisis here—we’re just holding up a clipboard and pointing at the concrete slab.</p>
+        <p><strong>We wait.</strong><br />
+        <em>Your acknowledgment and sign-up sheets are available at the front desk (and also right here, with zero confetti).</em></p>
+      </blockquote>
+      <div class="btn-row">
+        <a href="#sign-acknowledgment" class="btn btn-primary">Sign the Acknowledgment</a>
+        <a href="#download" class="btn btn-secondary">Open the 20-Minute Sheet</a>
+      </div>
+    </section>
+
+    <!-- Found Object / Message in a Bottle -->
+    <section id="found-object">
+      <h2>Why This Is a Found Object (And Not a Soapbox)</h2>
+      <blockquote>
+        <p>Standing on a soapbox and doing a mic drop has become its own exhausted trope—an easy excuse for people to stop listening and instead make fun of the blatantly obvious, basic thing being placed on the table.</p>
+        <p>So we have decided to sidestep the soapbox entirely. We are not presenting this in person. We are leaving it here as a <strong>found object</strong>.</p>
+        <p>We also apologize for not being direct. Directness has already been tried, personal offense was taken, and forgiveness was not granted. Rather than repeat a failed live deploy, we are sealing this as a quiet time capsule—in the vein of a <em>Message in a Bottle</em>, a concept we believe was weaponized quite well by the band of the same name.</p>
+        <p style="margin-bottom: 0;"><em>Find it whenever you have the bandwidth. Leave it on the shore if you don’t.</em></p>
+      </blockquote>
+    </section>
+
+    <!-- Mock Public Service Filing to OMB -->
+    <section id="omb-filing">
+      <h2>Public Service Filing (Pending)</h2>
+      <p class="subtitle" style="margin-bottom: 1rem;">Because if the federal government tracks budgets, surely someone should review the kitchen table.</p>
+      <blockquote>
+        <p>As a modest public service, we have also drafted a formal letter to the <strong>Office of Management and Budget (OMB)</strong> requesting an official endorsement of this 20-minute template—on the grounds that a nation composed of households that actually look at their numbers might experience marginally fewer Tuesday-evening emergencies.</p>
+        <p style="margin-bottom: 0;"><em>Status: Drafted with high civic optimism. Awaiting confirmation that it has cleared the intake desk (and expecting a polite reply suggesting we keep our receipts).</em></p>
+      </blockquote>
+    </section>
+
+    <!-- Literary Disclaimer / Harper Lee Nod -->
+    <section id="mockingbird-note" style="margin-bottom: 2rem;">
+      <div class="disclaimer" style="border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0;">
+        <h3 style="margin-bottom: 0.65rem;">A Brief Literary Clarification</h3>
+        <p style="margin-bottom: 0;">With a respectful nod to <strong>Harper Lee</strong>, author of <em>To Kill a Mockingbird</em>: please note that this page is written firmly tongue-in-cheek. For the record, we are merely offering a harmless 20-minute spreadsheet—not volunteering to be symbolically or literally hunted down for it. Kindly leave the messenger intact.</p>
+      </div>
+    </section>
+
+    <!-- Jung Addendum -->
+    <section id="addendum" style="margin-top: 2rem; margin-bottom: 2rem;">
+      <div class="disclaimer" style="border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0;">
+        <h3 style="margin-bottom: 0.65rem;">A Brief, Unsolicited Addendum on Thinking</h3>
+        <p>Look—we could pontificate at length and navel-gaze over the sheer profundity of Carl Jung noting that thinking is hard, which is why most people simply judge instead.</p>
+        <p style="margin-bottom: 0;">And while we collectively continue our ambitious, historically fragile project of expanding the human capacity to actually think—drawing on the very best analysis he left behind—we just wanted to offer one small piece of free, unsolicited advice: <strong>open the 20-minute spreadsheet.</strong> We apologize profusely.</p>
+      </div>
+    </section>
+
+    <!-- Primo FastPass Destination: Enough! / Ethical Framework Reset -->
+    <section id="enough-reset" class="enough-box">
+      <div class="lane-meta lane-meta-accent" style="margin-bottom: 0.5rem;">Lane 03 Destination · Primo FastPass</div>
+      <h2>Enough! (Or: What Ethical Framework Does the Relationship We Want Actually Align With?)</h2>
+      <blockquote>
+        <p><strong>Enough.</strong></p>
+        <p>We can build spreadsheets, error budgets, CMMI maturity ladders, and seasonal compliance calendars until the sun burns out. We can optimize the pantry, audit the subscriptions, and color-code the chore wheel.</p>
+        <p>None of that answers the only question that actually determines whether two people want to stay in the same room:</p>
+        <p><strong>What ethical framework does the relationship we want align with?</strong></p>
+      </blockquote>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ethical Framework</th>
+              <th>What It Sounds Like in a Living Room</th>
+              <th>The Quiet Trap</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Utilitarian (Outcome-First)</strong></td>
+              <td><em>“Whatever keeps the household running smoothly and minimizes total friction wins.”</em></td>
+              <td>One person quietly absorbs 80% of the invisible overhead “for the greater good” until they resent everyone in the building.</td>
+            </tr>
+            <tr>
+              <td><strong>Deontological (Duty &amp; Rules)</strong></td>
+              <td><em>“We made an agreement, you said you’d do X by Friday, and keeping promises is the baseline of respect.”</em></td>
+              <td>Rigidly enforcing the letter of the contract while missing that the other person is drowning in an unscheduled emergency.</td>
+            </tr>
+            <tr>
+              <td><strong>Virtue Ethics (Character &amp; Repair)</strong></td>
+              <td><em>“Who are we becoming in how we treat each other when we’re tired, wrong, or under pressure?”</em></td>
+              <td>Turning every minor logistical miss into a moral referendum on someone’s fundamental character.</td>
+            </tr>
+            <tr>
+              <td><strong>Ethics of Care (Relational &amp; Somatic)</strong></td>
+              <td><em>“Nobody gets left behind to carry the load alone; vulnerability and actual human capacity come before the schedule.”</em></td>
+              <td>Abandoning all boundaries and clarity until no one knows who is responsible for paying the electric bill.</td>
+            </tr>
+            <tr>
+              <td><strong>Contractual / Consent-Based</strong></td>
+              <td><em>“Nothing is assumed; everything is opt-in, explicit, and renegotiable without punishment.”</em></td>
+              <td>Exhausting each other by requiring a formal committee meeting just to decide what’s for dinner.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top: 2rem;">The Point of Saying “Enough!”</h3>
+      <p>Most recurring fights aren’t really about money, dishes, or tone of voice. They happen because <strong>Person A is operating from Duty/Rules</strong> (<em>“We agreed to this”</em>), <strong>Person B is operating from Ethics of Care</strong> (<em>“Look at how exhausted I am right now”</em>), and neither of them realizes they are grading the relationship on two completely different rubrics.</p>
+
+      <ol class="audit-list">
+        <li><em>Which of these frameworks are we actually practicing when things get tense—not which one sounds nicest on a wedding card?</em></li>
+        <li><em>Which framework does the relationship we actually want require us to build together?</em></li>
+        <li><em>And what happens when we stop punishing each other for failing a test the other person didn’t even know we were taking?</em></li>
+      </ol>
+
+      <div class="btn-row" style="margin-top: 1.5rem;">
+        <a href="#choose-your-pass" class="btn btn-secondary">← Back to Pass Selection</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>The Dialethia News · Bureau of Unpaid Overhead</span>
+      <span>Pattern Foundry Utility</span>
+    </footer>
+  </main>
+</body>
+</html>
+```
